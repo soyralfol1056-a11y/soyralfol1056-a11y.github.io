@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PinRalfol — Personal Pin publishing tool for RALFOL</title>
+<meta name="description" content="PinRalfol is a personal tool that schedules and publishes original artwork to the creator's own Pinterest business account (RALFOL) and reads that account's analytics.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+<img class="logo" src="logo.jpg" alt="RALFOL logo: two hands holding a fire seal">
+<h1>PinRalfol</h1>
+<p class="sub">Herramienta personal de publicación para la cuenta de Pinterest <a href="https://www.pinterest.com/RALFOL/">RALFOL</a><br>
+Personal publishing tool for the <a href="https://www.pinterest.com/RALFOL/">RALFOL</a> Pinterest business account</p>
+
+<h2>What the app does</h2>
+<p>PinRalfol is used by one person only: the owner of the Pinterest business account <strong>RALFOL</strong>. It:</p>
+<ol>
+<li><strong>Schedules and publishes the owner's own original artwork</strong> (dark fantasy, mythology, original superheroes) as Pins on the owner's own boards — at most 2 Pins per day.</li>
+<li><strong>Reads the analytics of the owner's own account</strong> (impressions, saves, outbound clicks) to build a private weekly report.</li>
+</ol>
+<p>It does not access, collect or store data from any other Pinterest user, and it is not offered to third parties.</p>
+
+<h2>How it works</h2>
+<ol>
+<li>The owner signs in once with <strong>Pinterest OAuth</strong> using the RALFOL account and grants the scopes <code>boards:read</code>, <code>boards:write</code>, <code>pins:read</code>, <code>pins:write</code>, <code>user_accounts:read</code>.</li>
+<li>The access token is stored only as an encrypted secret in the owner's private repository.</li>
+<li>Twice a day a scheduled job takes the next approved item from the owner's private publishing queue and calls <code>POST /v5/pins</code> with the image, title, description, board, alt text and link.</li>
+<li>Once a week the job reads <code>/v5/user_account/analytics</code> and <code>/v5/pins/{id}/analytics</code> for the owner's own Pins and writes a private report.</li>
+<li>Every image is disclosed as AI-generated (text in the description plus IPTC metadata <code>trainedAlgorithmicMedia</code>). No third-party characters, logos or brands are used.</li>
+</ol>
+
+<h2>Panel preview (publishing queue)</h2>
+<p class="nota">Real rows from the owner's private queue.</p>
+<table class='panel'><tr><th>Scheduled (COT)</th><th>Title</th><th>Board</th><th>Status</th></tr><tr><td>2026-12-09 12:30</td><td>Odín y sus cuervos | Arte épico de mitología</td><td>Dioses y Mitología | Mythology Art</td><td><span class='estado'>generada</span></td></tr><tr><td>2026-12-09 20:30</td><td>Caballero pixel art y el castillo del dragón | Wallpaper retro gaming</td><td>Pixel Art Retro | Retro Gaming</td><td><span class='estado'>generada</span></td></tr><tr><td>2026-12-10 12:30</td><td>Superhéroe acorazado de cristal verde | Arte de héroes originales</td><td>Superhéroes Originales | Comic Art</td><td><span class='estado'>generada</span></td></tr><tr><td>2026-12-10 20:30</td><td>Dragón negro sobre el volcán | Arte de fantasía oscura</td><td>Fantasía Oscura | Dark Fantasy Art</td><td><span class='estado'>generada</span></td></tr><tr><td>2026-12-11 20:30</td><td>Nigromante en el cementerio | Ilustración gótica épica</td><td>Fantasía Oscura | Dark Fantasy Art</td><td><span class='estado'>generada</span></td></tr><tr><td>2026-12-12 20:30</td><td>Ronin bajo los cerezos | Wallpaper épico para celular</td><td>Guerreros Épicos | Samurai &amp; Viking Art</td><td><span class='estado'>generada</span></td></tr><tr><td>2026-12-13 12:30</td><td>Quetzalcóatl, la serpiente emplumada | Mitología oscura en arte digital</td><td>Dioses y Mitología | Mythology Art</td><td><span class='estado'>generada</span></td></tr><tr><td>2026-12-13 20:30</td><td>Berserker en batalla | Arte épico de guerreros</td><td>Guerreros Épicos | Samurai &amp; Viking Art</td><td><span class='estado'>generada</span></td></tr></table>
+
+<h2>Sample artwork</h2>
+<div class='galeria'><img src='pines/PR-001.jpg' alt='Ilustración digital vertical generada con IA: Odín y sus cuervos. Estilo fantasía oscura nórdica, nieve, auroras, tonos fríos.' loading='lazy'><img src='pines/PR-002.jpg' alt='Ilustración digital vertical generada con IA: Caballero pixel art y el castillo del dragón. Estilo pixel art 16-bit, paleta limitada, nostalgia arcade.' loading='lazy'><img src='pines/PR-003.jpg' alt='Ilustración digital vertical generada con IA: Superhéroe acorazado de cristal verde. Estilo estilo cómic moderno, tinta fuerte, colores saturados, dramático.' loading='lazy'><img src='pines/PR-004.jpg' alt='Ilustración digital vertical generada con IA: Dragón negro sobre el volcán. Estilo fantasía épica, escala colosal, fuego y humo.' loading='lazy'><img src='pines/PR-006.jpg' alt='Ilustración digital vertical generada con IA: Nigromante en el cementerio. Estilo magia oscura, runas brillantes, humo púrpura.' loading='lazy'><img src='pines/PR-008.jpg' alt='Ilustración digital vertical generada con IA: Ronin bajo los cerezos. Estilo ukiyo-e moderno oscuro, tinta y rojo carmesí.' loading='lazy'></div>
+
+<h2>Contact</h2>
+<p>Pinterest: <a href="https://www.pinterest.com/RALFOL/">pinterest.com/RALFOL</a><br>
+Email: <a href="mailto:soyralfol.1056@gmail.com">soyralfol.1056@gmail.com</a></p>
+
+<footer><a href="privacidad.html">Privacy policy / Política de privacidad</a> · <a href="terminos.html">Terms / Términos</a> · © 2026 PinRalfol</footer>
+</main>
+</body>
+</html>

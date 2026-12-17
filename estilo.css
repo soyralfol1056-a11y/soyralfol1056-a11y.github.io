@@ -1,0 +1,17 @@
+:root{color-scheme:dark}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#0d0b0a;color:#e8e2d6;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:48px 20px}
+img.logo{width:160px;height:160px;border-radius:50%;display:block;margin:0 auto 20px;box-shadow:0 0 40px #ff7a1a55}
+h1{text-align:center;color:#f2c46b;letter-spacing:.12em;margin:0 0 4px}
+.sub{text-align:center;color:#b8ab95;margin:0 0 32px}
+h2{color:#f2c46b;font-size:1.15rem;margin-top:28px}
+a{color:#ff9f45}
+footer{border-top:1px solid #2c2620;margin-top:40px;padding-top:16px;font-size:.9rem;color:#8d8270;text-align:center}
+code{background:#1d1915;padding:1px 5px;border-radius:4px;font-size:.88em}
+.nota{color:#8d8270;font-size:.9rem;margin-top:-6px}
+table.panel{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.85rem;background:#15120f;border-radius:8px;overflow:hidden}
+.panel th,.panel td{padding:8px 10px;border-bottom:1px solid #2c2620;text-align:left}
+.panel th{background:#211c17;color:#f2c46b}
+.estado{padding:2px 8px;border-radius:10px;background:#2b3a22;color:#bfe3a0;font-size:.8rem}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.galeria img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px}
